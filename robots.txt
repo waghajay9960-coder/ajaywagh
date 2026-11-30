@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://waghajay9960-coder.github.io/ajaywagh/sitemap.xml
+Sitemap: https://waghajay9960-coder.github.io/ajaywagh/image-sitemap.xml

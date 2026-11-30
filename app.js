@@ -85,7 +85,7 @@ function extraPage(k,t,d,html){return page(k,t,d,html)}
 const roleEvidence=[['Program Director','Program Management',1,['UPSRTC ITMS — statewide delivery and operations','Surat AFCS — governance, integration and service management','Multi-workstream planning and stakeholder alignment']],['Delivery Head','Executive Leadership',0,['Surat AFCS — implementation and operational stabilization','MSRTC AVLS/PIS — field deployment and integration','Supplier coordination, SLA and service assurance']],['VP / GM Operations','Operations & Service Delivery',4,['UPSRTC ITMS — distributed service operating model','Application support leadership and field coordination','First-contact resolution improvement, reported 45% to 70%+']],['Smart Mobility Leader','Smart Mobility & Transportation',2,['AFCS, AVLS, ITMS, PIS and enterprise scheduling','Four public transportation program case studies','Field technology, integration and operational readiness']],['Smart City Leader','Smart City & Digital Infrastructure',3,['Surat Smart City AFCS — public infrastructure','Integrated technology delivery and governance','Cross-functional operations and stakeholder management']],['International Executive','International Executive',5,['Transferable experience in complex public infrastructure','PMP and PRINCE2 Practitioner (reported credentials)','Distributed teams and multi-supplier governance']]];
 function recruiter(){return extraPage('Recruiter experience','Leadership in 60 seconds.','Find relevant evidence, role-focused profiles and discussion options without searching the entire portfolio.',`<div class="grid two"><div class="card"><div class="eyebrow">Executive snapshot</div><h3>${E(D.contact.name)}</h3><p>${E(D.profile.intro)}</p><div class="chips"><span>PMP®</span><span>PRINCE2® Practitioner (historical)</span><span>ITIL® Foundation (self-reported)</span></div><p>India · Open to professional dialogue and international opportunities.</p>${link('Experience & career','about')} ${button('Capability statement PDF','v4-capability','gold')}</div><div class="card"><div class="eyebrow">Role-specific evidence</div><h3>What are you hiring for?</h3>${select('Leadership role','recruit-role',roleEvidence.map(x=>x[0]),roleEvidence[0][0])}<div id="recruit-match"></div></div></div><div class="section compact"><h2>Evidence, not a generic résumé.</h2><div class="grid two">${D.projects.map(projectCard).join('')}</div></div>${notice('Role matching highlights relevant experience; it is not a hiring eligibility assessment.')}${link('Paste a job description','search')} ${link('Request a discussion','connect','btn gold')}`)}
 function matchRole(){let el=$('#recruit-match');if(!el)return;let r=roleEvidence.find(x=>x[0]===$('#recruit-role').value)||roleEvidence[0];el.innerHTML=`<h3>${E(r[0])}</h3><ul>${r[3].map(x=>`<li>${E(x)}</li>`).join('')}</ul>${link('View '+r[1],'cv/'+r[2],'btn gold')}`}
-function privacy(){return extraPage('Transparency','Privacy & data handling.','Privacy information and practical controls.',`<div class="prose"><h3>What this website stores</h3><p>This website stores preferences, bookmarks and local page-view counts in your browser. Enquiries and meeting requests open your email application; there is no booking or submission server. Do not enter confidential information.</p><h3>AI and external services</h3><p>The offline assistant uses the portfolio content and simple matching. If the owner configures online AI, the visitor question and selected portfolio context are sent to the AI provider. LinkedIn, WhatsApp and other external services apply their own privacy terms.</p><h3>Your choices</h3><p>You can clear local preferences and content below. Server-held information can be requested or removed by contacting the owner. Optional Google Analytics measures page visits, device and approximate location information, referral sources and selected contact or CV interactions after you allow analytics. Google may use analytics cookies; advertising personalization is disabled in this integration. No enquiry form contents or private search terms are intentionally included in our custom analytics events. You can change your choice using Analytics preferences in the footer. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a> for its data handling.</p>${button('Clear browser preferences and edits','v4-clear')}${ext('Contact owner','mailto:'+D.contact.email)}</div>`)}
+function privacy(){return extraPage('Transparency','Privacy & data handling.','Privacy information and practical controls.',`<div class="prose"><h3>What this website stores</h3><p>This website stores preferences, bookmarks and local page-view counts in your browser. Enquiries and meeting requests open your email application; there is no booking or submission server. Do not enter confidential information.</p><h3>AI and external services</h3><p>The offline assistant uses the portfolio content and simple matching. If the owner configures online AI, the visitor question and selected portfolio context are sent to the AI provider. LinkedIn, WhatsApp and other external services apply their own privacy terms.</p><h3>Your choices</h3><p>You can clear local preferences and content below. Server-held information can be requested or removed by contacting the owner. Optional Google Analytics measures page visits, device and approximate location information, referral sources and selected contact or CV interactions after you allow analytics. Google may use analytics cookies; advertising personalization is disabled in this integration. No enquiry form contents or private search terms are intentionally included in our custom analytics events. You can change your choice using Analytics preferences in the footer. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a> for its data handling.</p><p>Optional Microsoft Clarity records consented browsing interactions, including clicks, scrolling, heatmaps and session replay, and may use cookies and device or usage information. It is independently optional, with advertising consent denied. Form fields and chat areas are explicitly masked in the page; masking is not a guarantee that all personal information is excluded. Do not enter sensitive information. You can disable either analytics service using Analytics preferences in the footer; this stops future tracking on reload but does not erase previously collected data. See <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft’s privacy statement</a>.</p>${button('Clear browser preferences and edits','v4-clear')}${ext('Contact owner','mailto:'+D.contact.email)}</div>`)}
 const frameworkList=[['Decision log','Decision,Owner,Options,Impact,Due date,Status'],['Transition readiness','Gate,Owner,Evidence,Due date,Status'],['Vendor performance','Vendor,Delivery,Quality,SLA,Commercial,Action'],['Benefits realization','Benefit,Baseline,Target,Actual,Owner,Review date'],['Change impact','Change,Scope,Schedule,Cost,Quality,Risk,Approval'],['Resource forecast','Role,Available hours,Demand hours,Gap,Action'],['Project charter','Objective,Scope,Deliverable,Sponsor,Success criteria'],['Risk register','ID,Risk,Probability,Impact,Score,Owner,Response'],['RAID log','ID,Type,Description,Owner,Due date,Status']];
 function resources(){return extraPage('Knowledge resources','Practical delivery frameworks.','Reusable templates and a media kit; adapt to your organization’s governance.',`<div class="grid two">${frameworkList.map((r,i)=>`<div class="card"><div class="eyebrow">Framework ${String(i+1).padStart(2,'0')}</div><h3>${E(r[0])}</h3><p>${E(r[1].replaceAll(',', ' · '))}</p>${button('Download Excel workbook','v4-template:'+i)}</div>`).join('')}</div><div class="card" style="margin-top:24px"><h3>Professional media kit</h3><p>Approved public positioning, executive biography, credentials, project references and contact information.</p>${button('Download current media kit PDF','v4-capability','gold')}${link('Contact for approved imagery','connect')}</div>`)}
 nav.splice(2,0,['recruiter','Recruiters']);nav.splice(nav.length-1,0,['resources','Resources']);
@@ -157,10 +157,10 @@ $('#navlinks').innerHTML=nav.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');$
 
 /* AW optional analytics: explicit opt-in, no advertising, fixed event labels. */
 (()=>{
-  const ID='G-RVLNFZP8J1', KEY='aw4:analytics-consent-v1';
+  const ID='G-RVLNFZP8J1', KEY='aw4:analytics-consent-v1', CLARITY_ID='zlorgx5chj', CLARITY_KEY='aw4:clarity-consent-v1';
   if(location.protocol!=='https:' || location.hostname!=='waghajay9960-coder.github.io' || !location.pathname.startsWith('/ajaywagh/')) return;
-  const read=()=>{try{return localStorage.getItem(KEY)}catch{return null}};
-  let choice=read(), loaded=false, previous='';
+  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  let choice=read(KEY), clarityChoice=read(CLARITY_KEY), loaded=false, clarityLoaded=false, previous='';
   const disable='ga-disable-'+ID;
   window[disable]=choice!=='yes';
   const cleanRef=()=>{try{const r=new URL(document.referrer);return /^https?:$/.test(r.protocol)?r.origin+'/':''}catch{return ''}};
@@ -182,27 +182,48 @@ $('#navlinks').innerHTML=nav.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');$
     const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(tag);
     view();
   }
-  const css=document.createElement('style');css.textContent=`#aw-analytics-choice{position:fixed;left:16px;bottom:16px;z-index:5000;width:min(420px,calc(100% - 32px));padding:16px;background:#fffdf8;color:#172d40;border:1px solid #a88a51;border-radius:10px;box-shadow:0 8px 30px #0003;font:14px/1.5 system-ui,sans-serif}#aw-analytics-choice[hidden]{display:none}#aw-analytics-choice p{margin:6px 0 12px;color:#172d40}#aw-analytics-choice a{color:#174a75;text-decoration:underline}#aw-analytics-choice button{font:600 14px system-ui,sans-serif;padding:10px 14px;border:1px solid #102b46;border-radius:5px;cursor:pointer;min-height:44px}#aw-analytics-choice button:first-child{background:#102b46;color:#fff}#aw-analytics-choice button:last-child{background:#fff;color:#102b46}#aw-analytics-choice .aw-choice-buttons{display:flex;gap:8px;flex-wrap:wrap}#aw-analytics-choice button:focus-visible,#aw-analytics-choice a:focus-visible{outline:3px solid #1565c0;outline-offset:3px}#aw-analytics-settings{background:none;color:#f3dbad;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}`;document.head.append(css);
+  // Mask potentially sensitive input areas, including content added by route rendering.
+  function mask(root){
+    const selector='form,input,textarea,select,[contenteditable],#chat,#global-results,#search,#tool-body';
+    if(root.nodeType===1 && root.matches(selector))root.setAttribute('data-clarity-mask','true');
+    root.querySelectorAll?.(selector).forEach(el=>el.setAttribute('data-clarity-mask','true'));
+  }
+  function startClarity(){
+    if(clarityLoaded||clarityChoice!=='yes')return;
+    clarityLoaded=true;
+    mask(document.body);
+    new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)mask(n)}))).observe(document.body,{childList:true,subtree:true});
+    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+    window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    const tag=document.createElement('script');tag.async=true;tag.src='https://www.clarity.ms/tag/'+CLARITY_ID;document.head.append(tag);
+  }
+  const css=document.createElement('style');css.textContent=`#aw-analytics-choice{position:fixed;left:16px;bottom:16px;z-index:5000;width:min(420px,calc(100% - 32px));padding:16px;background:#fffdf8;color:#172d40;border:1px solid #a88a51;border-radius:10px;box-shadow:0 8px 30px #0003;font:14px/1.5 system-ui,sans-serif}#aw-analytics-choice[hidden]{display:none}#aw-analytics-choice p{margin:6px 0 12px;color:#172d40}#aw-analytics-choice a{color:#174a75;text-decoration:underline}#aw-analytics-choice button{font:600 14px system-ui,sans-serif;padding:10px 14px;border:1px solid #102b46;border-radius:5px;cursor:pointer;min-height:44px}#aw-analytics-choice button:first-child{background:#102b46;color:#fff}#aw-analytics-choice button:last-child{background:#fff;color:#102b46}#aw-analytics-choice .aw-choice-buttons{display:flex;gap:8px;flex-wrap:wrap}#aw-analytics-choice label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;color:#172d40;cursor:pointer}#aw-analytics-choice input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:#102b46;margin:2px 0 0}#aw-analytics-choice input:focus-visible{outline:3px solid #1565c0;outline-offset:3px}#aw-analytics-choice button:focus-visible,#aw-analytics-choice a:focus-visible{outline:3px solid #1565c0;outline-offset:3px}#aw-analytics-settings{background:none;color:#f3dbad;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;font:inherit}`;document.head.append(css);
   const panel=document.createElement('section');panel.id='aw-analytics-choice';panel.hidden=true;panel.setAttribute('aria-label','Optional analytics preferences');
-  panel.innerHTML='<strong>Website analytics preferences</strong><p>Allow optional Google Analytics to help improve this portfolio? You can decline and still use the entire website. <a href="/ajaywagh/privacy/">Privacy information</a>.</p><div class="aw-choice-buttons"><button type="button" id="aw-analytics-allow">Allow analytics</button><button type="button" id="aw-analytics-decline">Decline</button></div>';
+  panel.innerHTML='<strong>Website analytics preferences</strong><p>Choose optional analytics. You can decline both and still use the entire website. <a href="/ajaywagh/privacy/">Privacy information</a>.</p><label><input type="checkbox" id="aw-ga-choice"> <span>Google Analytics — page visits and interactions</span></label><label><input type="checkbox" id="aw-clarity-choice"> <span>Microsoft Clarity — heatmaps and session recordings</span></label><div class="aw-choice-buttons"><button type="button" id="aw-analytics-allow">Save preferences</button><button type="button" id="aw-analytics-decline">Decline both</button></div>';
   document.body.append(panel);
   const settings=document.createElement('button');settings.type='button';settings.id='aw-analytics-settings';settings.textContent='Analytics preferences';
   (document.querySelector('footer .wrap')||document.body).append(settings);
-  settings.addEventListener('click',()=>{panel.hidden=false;panel.querySelector('button').focus()});
-  function choose(v){
-    const wasLoaded=loaded;choice=v;try{localStorage.setItem(KEY,v)}catch{}panel.hidden=true;
-    if(v==='yes'){start();settings.focus();return}
-    window[disable]=true;
-    if(wasLoaded){
+  const gaBox=panel.querySelector('#aw-ga-choice'), clarityBox=panel.querySelector('#aw-clarity-choice');
+  function openChoices(focus=false){gaBox.checked=choice==='yes';clarityBox.checked=clarityChoice==='yes';panel.hidden=false;if(focus)gaBox.focus()}
+  settings.addEventListener('click',()=>openChoices(true));
+  function choose(ga,cl){
+    const revokeGA=loaded&&ga!=='yes', revokeClarity=clarityLoaded&&cl!=='yes';
+    choice=ga;clarityChoice=cl;
+    try{localStorage.setItem(KEY,ga);localStorage.setItem(CLARITY_KEY,cl)}catch{}
+    panel.hidden=true;window[disable]=ga!=='yes';
+    if(revokeGA){
+      window.gtag('consent','update',{analytics_storage:'denied'});
       for(const name of document.cookie.split(';').map(c=>c.trim().split('=')[0]).filter(n=>n==='_ga'||n.startsWith('_ga_'))){
         document.cookie=name+'=; Max-Age=0; path=/ajaywagh/; Secure; SameSite=Lax';
         document.cookie=name+'=; Max-Age=0; path=/ajaywagh/; domain='+location.hostname+'; Secure; SameSite=Lax';
       }
-      location.reload();
-    }else settings.focus();
+    }
+    if(revokeClarity){window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});}
+    if(revokeGA||revokeClarity){location.reload();return}
+    start();startClarity();settings.focus();
   }
-  panel.querySelector('#aw-analytics-allow').addEventListener('click',()=>choose('yes'));
-  panel.querySelector('#aw-analytics-decline').addEventListener('click',()=>choose('no'));
+  panel.querySelector('#aw-analytics-allow').addEventListener('click',()=>choose(gaBox.checked?'yes':'no',clarityBox.checked?'yes':'no'));
+  panel.querySelector('#aw-analytics-decline').addEventListener('click',()=>choose('no','no'));
   document.addEventListener('click',e=>{
     if(choice!=='yes')return;
     const el=e.target.closest('a[href],button[data-action]');if(!el)return;
@@ -216,5 +237,7 @@ $('#navlinks').innerHTML=nav.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('');$
     if(method)event('contact_click',{contact_method:method});
   },true);
   window.addEventListener('hashchange',()=>{if(loaded)view()});
-  if(choice==='yes')start();else if(choice!=='no')panel.hidden=false;
+  if(choice==='yes')start();
+  if(clarityChoice==='yes')startClarity();
+  if(!['yes','no'].includes(choice)||!['yes','no'].includes(clarityChoice))openChoices();
 })();
